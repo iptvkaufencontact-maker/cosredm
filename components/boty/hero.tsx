@@ -13,15 +13,18 @@ export function Hero() {
       style={{ backgroundColor: '#1E3D30' }}
     >
       <video
-        autoPlay muted loop playsInline
-        style={{
-          position: 'absolute', top: '50%', left: '50%',
-          transform: 'translate(-50%, -50%)',
-          minWidth: '100%', minHeight: '100%',
-          width: 'auto', height: 'auto',
-          objectFit: 'cover', opacity: 0.65,
-        }}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/hero-poster.jpg"
+        disablePictureInPicture
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ opacity: 0.65 }}
+        ref={(el) => { if (el) { el.muted = true; el.defaultMuted = true; } }}
       >
+        <source src="/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
         <source src="/hero-video.mp4" type="video/mp4" />
       </video>
 

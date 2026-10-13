@@ -65,7 +65,7 @@ export function Transformations() {
     const interval = setInterval(() => {
       if (scrollContainerRef.current) {
         const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current
-        
+
         if (scrollWidth > clientWidth) {
           if (scrollLeft + clientWidth >= scrollWidth - 10) {
             scrollContainerRef.current.scrollTo({ left: 0, behavior: "smooth" })
@@ -75,14 +75,14 @@ export function Transformations() {
         }
       }
     }, 5000)
-    
+
     return () => clearInterval(interval)
   }, [])
 
   return (
     <section ref={sectionRef} className="py-24 bg-white overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center mb-16 md:mb-24 px-6 md:px-0">
           <h2 className={`text-4xl md:text-5xl leading-tight text-foreground transition-all duration-700 ${isAr ? 'font-cairo' : 'font-serif'} ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
@@ -104,32 +104,48 @@ export function Transformations() {
           </div>
 
           {/* Grid / Mobile Carousel */}
-          <div 
+          <div
             ref={scrollContainerRef}
-            className={`flex md:grid md:grid-cols-3 gap-0 md:gap-8 overflow-x-auto snap-x snap-mandatory md:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
+            className={`flex md:grid md:grid-cols-2 gap-0 md:gap-8 overflow-x-auto snap-x snap-mandatory md:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
           >
-          {transformationsData.map((item) => (
-            <div key={item.id} className={`min-w-full md:min-w-0 snap-center flex flex-col items-center ${isAr ? 'text-right' : 'text-center'} px-6 md:px-0 flex-shrink-0`}>
-              
-              {/* Image with Title Overlay */}
-              <div className="w-full relative mb-8 max-w-sm mx-auto">
-                <div className="relative w-full pb-[100%] overflow-hidden rounded-sm shadow-sm">
-                  <Image
-                    src={item.image}
-                    alt={t(item.title1.fr, item.title1.ar)}
-                    fill
-                    className="object-cover absolute inset-0"
-                  />
+            {transformationsData.map((item) => (
+              <div key={item.id} className={`min-w-full md:min-w-0 snap-center flex flex-col items-center ${isAr ? 'text-right' : 'text-center'} px-6 md:px-0 flex-shrink-0`}>
 
+                {/* Image with Title Overlay */}
+                <div className="w-full relative mb-8 max-w-sm mx-auto">
+                  <div className="relative w-full pb-[100%] overflow-hidden rounded-sm shadow-sm">
+                    <Image
+                      src={item.image}
+                      alt={t(item.title1.fr, item.title1.ar)}
+                      fill
+                      className="object-cover absolute inset-0"
+                    />
+                    <div className={`absolute ${isAr ? 'right-4 text-right' : 'left-4 text-left'} bottom-4 bg-gradient-to-t from-black/70 to-transparent p-4 rounded`}>
+                      <p className={`text-lg md:text-xl font-bold text-white ${isAr ? 'font-cairo' : 'font-serif'}`}>
+                        {t(item.title1.fr, item.title1.ar)} <span className="text-primary">{t(item.title2.fr, item.title2.ar)}</span>
+                      </p>
+                      <p className={`text-sm md:text-base text-white/90 ${isAr ? 'font-cairo' : ''}`}>
+                        {t(item.title3.fr, item.title3.ar)}
+                      </p>
+                    </div>
+                  </div>
                 </div>
+
+                {/* Review */}
+                <div className={`px-4 w-full ${isAr ? 'text-right' : ''}`}>
+                  <h4 className={`font-bold text-foreground text-sm md:text-base mb-4 uppercase tracking-wider ${isAr ? 'font-cairo normal-case tracking-normal' : ''}`}>
+                    {t(item.name.fr, item.name.ar)}
+                  </h4>
+                  <p className={`text-muted-foreground text-sm md:text-base leading-relaxed ${isAr ? 'font-cairo' : ''}`}>
+                    {t(item.review.fr, item.review.ar)}
+                  </p>
+                </div>
+
               </div>
-
-
-            </div>
-          ))}
+            ))}
           </div>
         </div>
-        
+
       </div>
     </section>
   )
