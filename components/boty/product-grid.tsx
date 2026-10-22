@@ -26,7 +26,7 @@ const products = [
     id: "cosred-masque",
     fr: { name: "Masque Capillaire", description: "Soin profond et réparation", badge: "Nouveau" },
     ar: { name: "قناع للشعر", description: "عناية عميقة وإصلاح", badge: "جديد" },
-    price: 55,
+    price: 180,
     originalPrice: null,
     image: "/images/products/prd 3 mask.png",
     category: "hair-care" as Category
@@ -36,7 +36,7 @@ const products = [
     id: "cosred-shampo",
     fr: { name: "Shampo Anti-Chute", description: "Nettoie en douceur et fortifie", badge: "Nouveau" },
     ar: { name: "شامبو مضاد للتساقط", description: "ينظف بلطف ويقوي", badge: "جديد" },
-    price: 45,
+    price: 180,
     originalPrice: null,
     image: "/images/products/prd 2 champo.png",
     category: "hair-care" as Category
@@ -46,7 +46,7 @@ const products = [
     id: "cosred-huile-anti-chute",
     fr: { name: "HUILE Anti-Chute", description: "Hydratante, Fortifiante, Nourrissante", badge: "Nouveau" },
     ar: { name: "زيت مضاد للتساقط", description: "مرطب، مقوٍ، مغذي", badge: "جديد" },
-    price: 50,
+    price: 180,
     originalPrice: null,
     image: "/images/products/imag prd 1.png",
     category: "hair-care" as Category
