@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { ChevronLeft, Minus, Plus, ChevronDown, Leaf, Heart, Award, Recycle, Star, Check, User, Phone, MapPin, Building, X, ShoppingCart } from "lucide-react"
+import { ChevronLeft, Minus, Plus, ChevronDown, Leaf, Heart, Award, Recycle, Star, Check, User, Phone, MapPin, Building, X, ShoppingCart, Loader2 } from "lucide-react"
 import { Header } from "@/components/boty/header"
 import { Footer } from "@/components/boty/footer"
 import { useLang } from "@/components/boty/lang-context"
@@ -84,11 +84,11 @@ const products: Record<string, {
     name: "Soin Anti-Acné",
     tagline: "Traitement ciblé et efficace pour une peau nette",
     description: "Une crème purifiante et apaisante qui cible les imperfections, réduit les rougeurs et prévient l'apparition de nouveaux boutons sans assécher la peau.",
-    price: 65,
-    originalPrice: 85,
+    price: 200,
+    originalPrice: 300,
     image: "/images/products/cosred-anti-acne-creme-sage-big-1080.webp",
     sizes: ["50ml"],
-    details: "Le Soin Anti-Acné COSRED est formulé avec de l'acide salicylique naturel, de l'huile d'arbre à thé et de l'extrait de sauge. Il désobstrue les pores, régule l'excès de sébum et favorise la cicatrisation. Résultat : un grain de peau affiné et un teint unifié.",
+    details: "Le Soin Anti-Acné COSRED est formulé avec de l'acide salicylique naturel, de l'huile d'arbre à thé et de l'extrait de sauge. Il désobstrue les pores, régule l'excès de sébum et favorise la cicatrisation. Résultat : un grain de peau affiné et un teint unifié.",
     howToUse: "Appliquer matin et soir sur une peau préalablement nettoyée. Masser doucement sur l'ensemble du visage en insistant sur les zones à imperfections. Peut être utilisé sous le maquillage.",
     ingredients: "Aqua, Salicylic Acid (Natural), Melaleuca Alternifolia Leaf Oil, Salvia Officinalis Extract, Niacinamide, Zinc PCA, Aloe Barbadensis Leaf Juice, Glycerin.",
     delivery: "Livraison gratuite au Maroc. Toutes les commandes sont expédiées dans un délai de 1 à 2 jours ouvrables. Retours acceptés dans les 7 jours si le produit est non ouvert."
@@ -142,6 +142,15 @@ export default function ProductPage() {
   const [quantity, setQuantity] = useState(1)
   const [openAccordion, setOpenAccordion] = useState<AccordionSection | null>("details")
   const [isAdded, setIsAdded] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [orderError, setOrderError] = useState<string | null>(null)
+  const [showPopup, setShowPopup] = useState(false)
+  const [orderSummary, setOrderSummary] = useState<{ nom: string; telephone: string } | null>(null)
+
+  const nomRef = useRef<HTMLInputElement>(null)
+  const telRef = useRef<HTMLInputElement>(null)
+  const adresseRef = useRef<HTMLInputElement>(null)
+  const villeRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -151,11 +160,57 @@ export default function ProductPage() {
     setOpenAccordion(openAccordion === section ? null : section)
   }
 
-  const handleAddToCart = () => {
-    setIsAdded(true)
-    setTimeout(() => {
-      setIsAdded(false)
-    }, 3000)
+  const handleOrderSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (isLoading || isAdded) return
+
+    setOrderError(null)
+    setIsLoading(true)
+
+    const produitLabel = `${isAr ? arData.name : product.name} — ${selectedSize}`
+    const totalPrice = product.price * quantity
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nom: nomRef.current?.value ?? '',
+          telephone: telRef.current?.value ?? '',
+          adresse: adresseRef.current?.value ?? '',
+          ville: villeRef.current?.value ?? '',
+          produit: produitLabel,
+          quantite: quantity,
+          prix: totalPrice,
+          notes: '',
+        }),
+      })
+
+      const data: { ok: boolean; id?: number | string; error?: string } = await res.json()
+
+      if (data.ok) {
+        setIsAdded(true)
+        setOrderSummary({
+          nom: nomRef.current?.value ?? '',
+          telephone: telRef.current?.value ?? '',
+        })
+        setShowPopup(true)
+      } else {
+        setOrderError(
+          isAr
+            ? 'حدث خطأ أثناء إرسال طلبك. يرجى المحاولة مرة أخرى.'
+            : 'Une erreur est survenue lors de l\'envoi de votre commande. Veuillez réessayer.'
+        )
+      }
+    } catch {
+      setOrderError(
+        isAr
+          ? 'تعذر الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.'
+          : 'Impossible de contacter le serveur. Vérifiez votre connexion et réessayez.'
+      )
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   const accordionItems: { key: AccordionSection; title: { fr: string; ar: string }; content: string }[] = [
@@ -236,6 +291,101 @@ export default function ProductPage() {
   return (
     <main className={`min-h-screen ${isAr ? 'font-cairo' : ''}`} dir={isAr ? 'rtl' : 'ltr'}>
       <Header />
+
+      {/* ── Order Success Popup ───────────────────────────────────────── */}
+      {showPopup && orderSummary && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          style={{ backdropFilter: 'blur(8px)', backgroundColor: 'rgba(0,0,0,0.55)' }}
+          onClick={() => setShowPopup(false)}
+        >
+          <div
+            className="relative bg-card rounded-3xl w-full max-w-md overflow-hidden boty-shadow"
+            style={{ animation: 'popupIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both' }}
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Green header strip */}
+            <div className="h-2 w-full" style={{ background: 'linear-gradient(90deg, var(--primary), #7cb95a)' }} />
+
+            <div className="p-8 text-center">
+              {/* Checkmark icon */}
+              <div
+                className="mx-auto mb-5 flex items-center justify-center rounded-full"
+                style={{
+                  width: 72, height: 72,
+                  background: 'linear-gradient(135deg, var(--primary) 0%, #7cb95a 100%)',
+                  boxShadow: '0 8px 24px rgba(74,106,52,0.35)'
+                }}
+              >
+                <Check className="w-9 h-9 text-white" strokeWidth={3} />
+              </div>
+
+              {/* Title */}
+              <h2 className={`text-2xl font-bold text-foreground mb-2 ${isAr ? 'font-cairo' : 'font-serif'}`}>
+                {isAr ? 'شكراً لك !' : 'Merci pour votre commande !'}
+              </h2>
+
+              {/* Main message */}
+              <p className={`text-muted-foreground text-sm mb-6 leading-relaxed ${isAr ? 'font-cairo' : ''}`}>
+                {isAr
+                  ? 'تم تسجيل طلبك بنجاح. سيتصل بك فريقنا خلال'
+                  : 'Votre commande a bien été enregistrée. Notre équipe vous contactera dans'}
+                {' '}
+                <span className="font-bold text-primary">48h</span>
+                {' '}
+                {isAr ? 'لتأكيد التوصيل.' : 'pour confirmer la livraison.'}
+              </p>
+
+              {/* Order summary card */}
+              <div className="bg-background rounded-2xl p-4 mb-6 text-left border border-border/40">
+                <p className={`text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3 ${isAr ? 'font-cairo text-right normal-case tracking-normal' : ''}`}>
+                  {isAr ? 'تفاصيل طلبك' : 'Récapitulatif de votre commande'}
+                </p>
+                <div className="space-y-2">
+                  <div className={`flex items-center justify-between gap-2 ${isAr ? 'flex-row-reverse' : ''}`}>
+                    <span className={`text-xs text-muted-foreground ${isAr ? 'font-cairo' : ''}`}>{isAr ? 'الاسم' : 'Nom'}</span>
+                    <span className="text-sm font-semibold text-foreground">{orderSummary.nom}</span>
+                  </div>
+                  <div className={`flex items-center justify-between gap-2 ${isAr ? 'flex-row-reverse' : ''}`}>
+                    <span className={`text-xs text-muted-foreground ${isAr ? 'font-cairo' : ''}`}>{isAr ? 'الهاتف' : 'Téléphone'}</span>
+                    <span className="text-sm font-semibold text-foreground" dir="ltr">{orderSummary.telephone}</span>
+                  </div>
+                  <div className={`flex items-center justify-between gap-2 ${isAr ? 'flex-row-reverse' : ''}`}>
+                    <span className={`text-xs text-muted-foreground ${isAr ? 'font-cairo' : ''}`}>{isAr ? 'التوصيل' : 'Livraison'}</span>
+                    <span className="text-sm font-semibold" style={{ color: '#28a745' }}>{isAr ? 'مجاني' : 'Gratuite'}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Delivery badge */}
+              <div
+                className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 mb-6 text-sm font-medium ${isAr ? 'flex-row-reverse font-cairo' : ''}`}
+                style={{ backgroundColor: 'rgba(74,106,52,0.08)', color: 'var(--primary)' }}
+              >
+                <span>🚚</span>
+                <span>{isAr ? 'التوصيل مجاني في جميع أنحاء المغرب خلال 48 ساعة' : 'Livraison gratuite partout au Maroc sous 48h'}</span>
+              </div>
+
+              {/* Close button */}
+              <button
+                type="button"
+                onClick={() => setShowPopup(false)}
+                className={`w-full py-3.5 rounded-xl font-bold text-primary-foreground boty-transition ${isAr ? 'font-cairo' : ''}`}
+                style={{ background: 'linear-gradient(135deg, var(--primary) 0%, #7cb95a 100%)' }}
+              >
+                {isAr ? 'حسناً، شكراً !' : 'Super, merci !'}
+              </button>
+            </div>
+          </div>
+
+          <style>{`
+            @keyframes popupIn {
+              from { opacity: 0; transform: scale(0.85) translateY(20px); }
+              to   { opacity: 1; transform: scale(1) translateY(0); }
+            }
+          `}</style>
+        </div>
+      )}
       
       <div className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -353,32 +503,39 @@ export default function ProductPage() {
                   <h3 className="font-bold text-lg text-foreground">{isAr ? "إتمام الطلب" : "Finaliser la commande"}</h3>
                 </div>
                 <div className="p-6">
-                  <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleAddToCart(); }}>
+                  <form className="space-y-4" onSubmit={handleOrderSubmit}>
                     <div className="relative">
                       <div className={`absolute inset-y-0 ${isAr ? 'right-0 pr-3' : 'left-0 pl-3'} flex items-center pointer-events-none`}>
                         <User className="h-4 w-4 text-muted-foreground" />
                       </div>
-                      <input type="text" required className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4 text-right' : 'pl-10 pr-4 text-left'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder={isAr ? "الاسم الكامل" : "Nom complet"} />
+                      <input ref={nomRef} type="text" required minLength={3} className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4 text-right' : 'pl-10 pr-4 text-left'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder={isAr ? "الاسم الكامل" : "Nom complet"} />
                     </div>
                     <div className="relative">
                       <div className={`absolute inset-y-0 ${isAr ? 'right-0 pr-3' : 'left-0 pl-3'} flex items-center pointer-events-none`}>
                         <Phone className="h-4 w-4 text-muted-foreground" />
                       </div>
-                      <input type="tel" required className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder="06XXXXXXXX" dir="ltr" />
+                      <input ref={telRef} type="tel" required className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4' : 'pl-10 pr-4'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder="06XXXXXXXX" dir="ltr" />
                     </div>
                     <div className="relative">
                       <div className={`absolute inset-y-0 ${isAr ? 'right-0 pr-3' : 'left-0 pl-3'} flex items-center pointer-events-none`}>
                         <MapPin className="h-4 w-4 text-muted-foreground" />
                       </div>
-                      <input type="text" required className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4 text-right' : 'pl-10 pr-4 text-left'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder={isAr ? "الحي أو العنوان" : "Quartier / Adresse"} />
+                      <input ref={adresseRef} type="text" required className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4 text-right' : 'pl-10 pr-4 text-left'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder={isAr ? "الحي أو العنوان" : "Quartier / Adresse"} />
                     </div>
                     <div className="relative">
                       <div className={`absolute inset-y-0 ${isAr ? 'right-0 pr-3' : 'left-0 pl-3'} flex items-center pointer-events-none`}>
                         <Building className="h-4 w-4 text-muted-foreground" />
                       </div>
-                      <input type="text" required className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4 text-right' : 'pl-10 pr-4 text-left'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder={isAr ? "المدينة" : "Ville"} />
+                      <input ref={villeRef} type="text" required className={`w-full bg-background border border-border/50 rounded-lg ${isAr ? 'pr-10 pl-4 text-right' : 'pl-10 pr-4 text-left'} py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm`} placeholder={isAr ? "المدينة" : "Ville"} />
                     </div>
-                    
+
+                    {orderError && (
+                      <div className={`flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-sm ${isAr ? 'flex-row-reverse text-right font-cairo' : ''}`}>
+                        <X className="w-4 h-4 mt-0.5 shrink-0" />
+                        <span>{orderError}</span>
+                      </div>
+                    )}
+
                     <div className={`mt-6 pt-6 border-t border-border/50 ${isAr ? 'text-right' : ''}`}>
                       <div className={`flex justify-between items-center mb-6 ${isAr ? 'flex-row-reverse' : ''}`}>
                         <span className="text-foreground font-bold text-lg">{isAr ? "المجموع (الدفع عند الاستلام)" : "Total (Paiement à la livraison)"}</span>
@@ -386,9 +543,12 @@ export default function ProductPage() {
                       </div>
                       <button
                         type="submit"
+                        disabled={isLoading || isAdded}
                         className={`w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-lg font-bold tracking-wide boty-transition boty-shadow ${isAr ? 'flex-row-reverse font-cairo' : ''} ${
                           isAdded
                             ? "bg-[#28a745] text-white"
+                            : isLoading
+                            ? "bg-primary/70 text-primary-foreground cursor-not-allowed"
                             : "bg-primary text-primary-foreground hover:bg-primary/90"
                         }`}
                       >
@@ -396,6 +556,11 @@ export default function ProductPage() {
                           <>
                             <Check className="w-6 h-6" />
                             {isAr ? "تم تسجيل طلبك بنجاح" : "Commande enregistrée !"}
+                          </>
+                        ) : isLoading ? (
+                          <>
+                            <Loader2 className="w-5 h-5 animate-spin" />
+                            {isAr ? "جارٍ الإرسال..." : "Envoi en cours…"}
                           </>
                         ) : (
                           isAr ? "تأكيد الطلب الآن" : "Confirmer la commande"

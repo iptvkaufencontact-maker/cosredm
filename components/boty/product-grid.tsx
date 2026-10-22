@@ -56,8 +56,8 @@ const products = [
     id: "cosred-anti-acne",
     fr: { name: "Soin Anti-Acné", description: "Traitement ciblé et efficace", badge: "Nouveau" },
     ar: { name: "كريم مكافحة حب الشباب", description: "علاج موجه وفعال", badge: "جديد" },
-    price: 65,
-    originalPrice: 85,
+    price: 200,
+    originalPrice: 300,
     image: "/images/products/cosred-anti-acne-creme-sage-big-1080.webp",
     category: "anti-acne" as Category
   },
