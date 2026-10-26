@@ -17,8 +17,17 @@ const products = [
     fr: { name: "Pack Anti-Chute Complet", description: "Shampo + Huile + Masque (3 en 1)", badge: "Promo" },
     ar: { name: "باقة مكافحة التساقط الكاملة", description: "شامبو + زيت + قناع (3 في 1)", badge: "عرض" },
     price: 320,
-    originalPrice: 599,
+    originalPrice: null,
     image: "/images/products/pack .png",
+    category: "pack" as Category
+  },
+  {
+    id: "cosred-deodorants-sage-duo",
+    fr: { name: "Déodorant Sage Duo", description: "Duo déodorant naturel à la sauge", badge: "Promo" },
+    ar: { name: "ثنائي مزيل العرق بالمريمية", description: "ثنائي مزيل عرق طبيعي بالمريمية", badge: "عرض" },
+    price: 200,
+    originalPrice: 260,
+    image: "/images/products/cosred-deodorants-sage-duo-1080.webp",
     category: "pack" as Category
   },
   // Masques
@@ -66,7 +75,7 @@ const products = [
     id: "cosred-deodorant-fruits-rouges",
     fr: { name: "Déodorant Fruits Rouges", description: "Protection fraîcheur 24h", badge: "Nouveau" },
     ar: { name: "مزيل عرق الفواكه الحمراء", description: "حماية انتعاش 24 ساعة", badge: "جديد" },
-    price: 35,
+    price: 130,
     originalPrice: null,
     image: "/images/products/cosred-deodorant-fruits-rouges-1080.webp",
     category: "deodorants" as Category
@@ -75,7 +84,7 @@ const products = [
     id: "cosred-deodorant-citron-menthe",
     fr: { name: "Déodorant Citron Menthe", description: "Fraîcheur intense et purifiante", badge: "Nouveau" },
     ar: { name: "مزيل عرق الليمون والنعناع", description: "انتعاش قوي ومنقي", badge: "جديد" },
-    price: 35,
+    price: 130,
     originalPrice: null,
     image: "/images/products/cosred-deodorant-citron-menthe-1080.webp",
     category: "deodorants" as Category
@@ -257,10 +266,13 @@ export const ProductGrid = forwardRef<ProductGridHandle>(function ProductGrid(_,
                       {isAr ? product.ar.badge : product.fr.badge}
                     </span>
                   )}
-                  {/* Quick add button */}
+                  {/* Quick add button — always visible on mobile, hover on desktop */}
                   <button
                     type="button"
-                    className={`absolute bottom-4 ${isAr ? 'left-4' : 'right-4'} w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 boty-transition boty-shadow`}
+                    className={`absolute bottom-3 ${isAr ? 'left-3' : 'right-3'} w-10 h-10 rounded-full backdrop-blur-sm flex items-center justify-center boty-transition boty-shadow
+                      opacity-100 translate-y-0
+                      sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0`}
+                    style={{ backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }}
                     onClick={(e) => {
                       e.preventDefault()
                       e.stopPropagation()
@@ -274,7 +286,7 @@ export const ProductGrid = forwardRef<ProductGridHandle>(function ProductGrid(_,
                     }}
                     aria-label={t("Ajouter au panier", "أضف إلى السلة")}
                   >
-                    <ShoppingBag className="w-4 h-4 text-foreground" />
+                    <ShoppingBag className="w-4 h-4" />
                   </button>
                 </div>
 

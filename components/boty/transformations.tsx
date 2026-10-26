@@ -6,18 +6,6 @@ import { useLang } from "./lang-context"
 
 const transformationsData = [
   {
-    id: 2,
-    title1: { fr: "Joues", ar: "الخدود" },
-    title2: { fr: "apaisées", ar: "مهدأة" },
-    title3: { fr: "au teint unifié", ar: "إلى لون موحد" },
-    image: "/images/cosred-avant-apres-joue-1080x1080.png",
-    name: { fr: "Meryem – Marrakech", ar: "مريم – مراكش" },
-    review: {
-      fr: "Mes rougeurs ont disparu et mon teint est unifié. Un produit que je ne peux plus m'imaginer sans !",
-      ar: "اختفت احمراراتي وأصبح لون بشرتي موحداً. منتج لا أستطيع الاستغناء عنه!"
-    }
-  },
-  {
     id: 3,
     title1: { fr: "Taches", ar: "بقع" },
     title2: { fr: "effacées", ar: "ممحوة" },

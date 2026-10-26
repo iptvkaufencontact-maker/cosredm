@@ -137,18 +137,22 @@ export function CartDrawer() {
                         <div className={`flex items-center gap-3 ${isAr ? 'justify-end flex-row-reverse' : ''}`}>
                           <div className={`flex items-center border border-border rounded-full ${isAr ? 'flex-row-reverse' : ''}`}>
                             <button type="button" onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                              className={`p-1.5 hover:bg-muted boty-transition ${isAr ? 'rounded-r-full' : 'rounded-l-full'}`}>
-                              <Minus className="w-3 h-3" />
+                              className={`w-9 h-9 flex items-center justify-center hover:bg-muted boty-transition ${isAr ? 'rounded-r-full' : 'rounded-l-full'}`}>
+                              <Minus className="w-3.5 h-3.5" />
                             </button>
-                            <span className="px-3 text-sm font-medium">{item.quantity}</span>
+                            <span className="px-3 text-sm font-medium min-w-[24px] text-center">{item.quantity}</span>
                             <button type="button" onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                              className={`p-1.5 hover:bg-muted boty-transition ${isAr ? 'rounded-l-full' : 'rounded-r-full'}`}>
-                              <Plus className="w-3 h-3" />
+                              className={`w-9 h-9 flex items-center justify-center hover:bg-muted boty-transition ${isAr ? 'rounded-l-full' : 'rounded-r-full'}`}>
+                              <Plus className="w-3.5 h-3.5" />
                             </button>
                           </div>
-                          <button type="button" onClick={() => removeItem(item.id)}
-                            className="p-1.5 text-muted-foreground hover:text-destructive boty-transition">
-                            <Trash2 className="w-4 h-4" />
+                          <button
+                            type="button"
+                            onClick={() => removeItem(item.id)}
+                            className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 active:bg-destructive/20 boty-transition"
+                            aria-label={t("Supprimer", "حذف")}
+                          >
+                            <Trash2 className="w-5 h-5" />
                           </button>
                         </div>
                       </div>

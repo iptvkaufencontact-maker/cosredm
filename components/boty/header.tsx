@@ -137,7 +137,7 @@ export function Header() {
               <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.5} />
               {itemCount > 0 && (
                 <span
-                  className="absolute -top-0 -right-0 w-4 h-4 text-[10px] flex items-center justify-center rounded-full font-medium"
+                  className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 text-[10px] flex items-center justify-center rounded-full font-bold animate-bounce"
                   style={{ backgroundColor: '#CFDFBB', color: '#164B37' }}
                 >
                   {itemCount}
@@ -184,6 +184,57 @@ export function Header() {
           </div>
         </div>
       </nav>
+
+
+      {/* ── Mobile Floating Cart Bar ── */}
+      {itemCount > 0 && (
+        <div
+          className="lg:hidden fixed bottom-5 left-4 right-4 z-50"
+          style={{ animation: 'slideUpCart 0.4s cubic-bezier(0.34,1.56,0.64,1) both' }}
+        >
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl shadow-2xl boty-transition active:scale-95 ${isAr ? 'flex-row-reverse font-cairo' : ''}`}
+            style={{
+              backgroundColor: '#164B37',
+              border: '1px solid rgba(207,223,187,0.3)',
+              boxShadow: '0 8px 32px rgba(13,46,34,0.55)',
+            }}
+          >
+            {/* Left: icon + count */}
+            <div className={`flex items-center gap-3 ${isAr ? 'flex-row-reverse' : ''}`}>
+              <div className="relative">
+                <ShoppingBag className="w-5 h-5" style={{ color: '#CFDFBB' }} strokeWidth={1.8} />
+                <span
+                  className="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 text-[10px] flex items-center justify-center rounded-full font-bold"
+                  style={{ backgroundColor: '#CFDFBB', color: '#164B37' }}
+                >
+                  {itemCount}
+                </span>
+              </div>
+              <span className="text-sm font-semibold" style={{ color: '#CFDFBB' }}>
+                {t(`${itemCount} article${itemCount > 1 ? 's' : ''} dans le panier`, `${itemCount} منتج في السلة`)}
+              </span>
+            </div>
+
+            {/* Right: CTA */}
+            <span
+              className="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-xl"
+              style={{ backgroundColor: '#CFDFBB', color: '#164B37' }}
+            >
+              {t('Voir', 'عرض')}
+            </span>
+          </button>
+        </div>
+      )}
+
+      <style>{`
+        @keyframes slideUpCart {
+          from { opacity: 0; transform: translateY(24px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </header>
   )
 }

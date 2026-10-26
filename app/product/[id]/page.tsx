@@ -29,7 +29,7 @@ const products: Record<string, {
     tagline: "Le rituel complet contre la chute des cheveux",
     description: "Un pack tout-en-un qui combine notre Shampo, Huile et Masque Anti-Chute. Une solution complète pour fortifier, nourrir et régénérer vos cheveux dès la première utilisation.",
     price: 320,
-    originalPrice: 599,
+    originalPrice: null,
     image: "/images/products/pack .png",
     sizes: ["Pack x3"],
     details: "Ce pack contient : 1 Shampo Anti-Chute (200ml) + 1 Huile Anti-Chute (50ml) + 1 Masque Capillaire (200ml). Formulé avec des ingrédients 100% naturels, ce trio agit en synergie pour stopper la chute, renforcer les racines et redonner éclat et vitalité à vos cheveux. Résultats visibles dès 4 semaines d'utilisation.",
@@ -98,7 +98,7 @@ const products: Record<string, {
     name: "Déodorant Fruits Rouges",
     tagline: "Protection fraîcheur 24h au parfum fruité",
     description: "Un déodorant 100% naturel sans sels d'aluminium, qui neutralise efficacement les odeurs tout en laissant un parfum gourmand et rafraîchissant de fruits rouges.",
-    price: 35,
+    price: 130,
     originalPrice: null,
     image: "/images/products/cosred-deodorant-fruits-rouges-1080.webp",
     sizes: ["50ml"],
@@ -112,13 +112,27 @@ const products: Record<string, {
     name: "Déodorant Citron Menthe",
     tagline: "Fraîcheur intense et purifiante",
     description: "Un déodorant naturel formulé sans sels d'aluminium pour une protection longue durée. Son parfum pétillant de citron et de menthe apporte une sensation de fraîcheur immédiate.",
-    price: 35,
+    price: 130,
     originalPrice: null,
     image: "/images/products/cosred-deodorant-citron-menthe-1080.webp",
     sizes: ["50ml"],
     details: "Ce déodorant solide fond au contact de la peau. Il est enrichi en huiles essentielles de citron purifiant et de menthe poivrée rafraîchissante. Une formule saine et efficace pour toute la journée, tout en respectant le processus naturel de transpiration.",
     howToUse: "Prélever une petite quantité et appliquer sur les aisselles. Masser délicatement pour faire pénétrer.",
     ingredients: "Cocos Nucifera Oil, Sodium Bicarbonate, Zea Mays Starch, Butyrospermum Parkii Butter, Citrus Limon Peel Oil, Mentha Piperita Oil, Tocopherol.",
+    delivery: "Livraison gratuite au Maroc. Toutes les commandes sont expédiées dans un délai de 1 à 2 jours ouvrables. Retours acceptés dans les 7 jours si le produit est non ouvert."
+  },
+  "cosred-deodorants-sage-duo": {
+    id: "cosred-deodorants-sage-duo",
+    name: "Déodorant Sage Duo",
+    tagline: "Le duo naturel à la sauge pour une fraîcheur durable",
+    description: "Un pack duo de déodorants naturels 100% sans sels d'aluminium, enrichis à l'huile essentielle de sauge purifiante. Protège efficacement contre les mauvaises odeurs tout en prenant soin de votre peau.",
+    price: 200,
+    originalPrice: 260,
+    image: "/images/products/cosred-deodorants-sage-duo-1080.webp",
+    sizes: ["Duo x2"],
+    details: "Ce pack duo contient 2 déodorants naturels à la sauge. Formulés avec du bicarbonate de soude naturel, de l'amidon de maïs et de l'huile essentielle de sauge, ils absorbent l'humidité et neutralisent les bactéries responsables des mauvaises odeurs. Texture fondante, sans traces blanches. Idéal pour toute la famille.",
+    howToUse: "Appliquer une noisette de produit sur des aisselles propres et sèches. Masser doucement jusqu'à absorption complète. Utiliser matin et soir pour une protection optimale.",
+    ingredients: "Cocos Nucifera Oil, Sodium Bicarbonate, Zea Mays Starch, Butyrospermum Parkii Butter, Salvia Officinalis (Sage) Oil, Tocopherol.",
     delivery: "Livraison gratuite au Maroc. Toutes les commandes sont expédiées dans un délai de 1 à 2 jours ouvrables. Retours acceptés dans les 7 jours si le produit est non ouvert."
   }
 }
@@ -282,6 +296,15 @@ export default function ProductPage() {
       details: "هذا المزيل الصلب يذوب عند ملامسة البشرة. غني بالزيوت العطرية من الليمون المنقي والنعناع الفلفلي المنعش. صيغة صحية وفعالة طوال اليوم، مع احترام العملية الطبيعية للتعرق.",
       howToUse: "خذ كمية صغيرة وضعيها على الإبطين. دلكي بلطف لامتصاصه.",
       ingredients: "زيت جوز الهند، بيكربونات الصودا، نشا الذرة، زبدة الشيا، زيت قشور الليمون، زيت النعناع الفلفلي، توكوفيرول.",
+      delivery: "توصيل مجاني بالمغرب. جميع الطلبات تشحن خلال 1 إلى 2 أيام عمل. الإرجاع مقبول خلال 7 أيام إذا كان المنتج غير مفتوح."
+    },
+    "cosred-deodorants-sage-duo": {
+      name: "ثنائي مزيل العرق بالمريمية",
+      tagline: "الثنائي الطبيعي بالمريمية لانتعاش دائم",
+      description: "باقة ثنائية من مزيلات العرق الطبيعية 100٪ الخالية من أملاح الألومينيوم، مُعززة بزيت المريمية المنقي. تحمي بفعالية من الروائح الكريهة مع العناية ببشرتك.",
+      details: "تحتوي هذه الباقة الثنائية على مزيلَي عرق طبيعيَّين بالمريمية. مصاغَان ببيكربونات الصودا الطبيعية ونشا الذرة وزيت المريمية العطري، يمتصان الرطوبة ويحيّدان البكتيريا المسببة للروائح. ملمس ناعم لا يترك آثاراً بيضاء. مثالي للعائلة بأكملها.",
+      howToUse: "ضعي حبة كستناء من المنتج على إبطين نظيفين وجافين. دلكي بلطف حتى الامتصاص الكامل. استخدمي صباحاً ومساءً لحماية مثالية.",
+      ingredients: "زيت جوز الهند، بيكربونات الصودا، نشا الذرة، زبدة الشيا، زيت المريمية العطري، توكوفيرول.",
       delivery: "توصيل مجاني بالمغرب. جميع الطلبات تشحن خلال 1 إلى 2 أيام عمل. الإرجاع مقبول خلال 7 أيام إذا كان المنتج غير مفتوح."
     }
   }
@@ -668,6 +691,77 @@ export default function ProductPage() {
           </div>
         </div>
       </div>
+      {/* ── Vous aimerez aussi ─────────────────────────────────── */}
+      {(() => {
+        const otherProducts = Object.values(products).filter(p => p.id !== productId).slice(0, 4)
+        if (otherProducts.length === 0) return null
+        return (
+          <section className={`py-16 bg-card ${isAr ? 'font-cairo' : ''}`}>
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+              {/* Title */}
+              <div className={`mb-10 ${isAr ? 'text-right' : ''}`}>
+                <span className={`text-xs tracking-[0.3em] uppercase text-primary mb-2 block ${isAr ? 'normal-case tracking-normal' : ''}`}>
+                  {t("Découvrez aussi", "اكتشفي أيضاً")}
+                </span>
+                <h2 className={`text-3xl md:text-4xl text-foreground ${isAr ? 'font-cairo' : 'font-serif'}`}>
+                  {t("Vous aimerez aussi", "قد يعجبك أيضاً")}
+                </h2>
+              </div>
+
+              {/* Grid */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                {otherProducts.map((p) => {
+                  const pName = isAr
+                    ? (productAR[p.id]?.name ?? p.name)
+                    : p.name
+                  return (
+                    <Link
+                      key={p.id}
+                      href={`/product/${p.id}`}
+                      className="group block"
+                    >
+                      <div className="bg-background rounded-2xl overflow-hidden boty-shadow boty-transition group-hover:scale-[1.02]">
+                        {/* Image */}
+                        <div className="relative aspect-square overflow-hidden bg-muted">
+                          <Image
+                            src={p.image || "/placeholder.svg"}
+                            alt={pName}
+                            fill
+                            className="object-cover boty-transition group-hover:scale-105"
+                          />
+                          {p.originalPrice && (
+                            <span
+                              className={`absolute top-3 ${isAr ? 'right-3' : 'left-3'} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide`}
+                              style={{ backgroundColor: 'rgba(74,106,52,0.12)', color: 'var(--primary)' }}
+                            >
+                              {t("Promo", "عرض")}
+                            </span>
+                          )}
+                        </div>
+                        {/* Info */}
+                        <div className={`p-4 ${isAr ? 'text-right' : ''}`}>
+                          <h3 className={`text-sm font-semibold text-foreground mb-2 line-clamp-2 leading-snug ${isAr ? 'font-cairo' : 'font-serif'}`}>
+                            {pName}
+                          </h3>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            {p.originalPrice && (
+                              <span className="text-xs text-muted-foreground line-through">{p.originalPrice} DH</span>
+                            )}
+                            <span className="text-sm font-bold" style={{ color: 'var(--primary)' }}>
+                              {p.price} DH
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          </section>
+        )
+      })()}
+
       <Footer />
     </main>
   )
