@@ -129,7 +129,7 @@ export function CartDrawer() {
                   {items.map((item) => (
                     <div key={item.id} className={`flex gap-4 ${isAr ? 'flex-row-reverse' : ''}`}>
                       <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
-                        <Image src={item.image || "/placeholder.svg"} alt={item.name} fill className="object-cover" />
+                        <Image src={item.image || "/placeholder.svg"} alt={item.name} fill sizes="96px" className="object-cover" />
                       </div>
                       <div className={`flex-1 min-w-0 ${isAr ? 'text-right' : ''}`}>
                         <h3 className="font-serif text-base text-foreground mb-1 font-semibold">{item.name}</h3>

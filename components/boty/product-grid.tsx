@@ -18,7 +18,7 @@ const products = [
     ar: { name: "باقة مكافحة التساقط الكاملة", description: "شامبو + زيت + قناع (3 في 1)", badge: "عرض" },
     price: 320,
     originalPrice: null,
-    image: "/images/products/pack .png",
+    image: "/images/products/pack .webp",
     category: "pack" as Category
   },
   {
@@ -37,7 +37,7 @@ const products = [
     ar: { name: "قناع للشعر", description: "عناية عميقة وإصلاح", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "/images/products/prd 3 mask.png",
+    image: "/images/products/prd 3 mask.webp",
     category: "hair-care" as Category
   },
   // Shampos
@@ -47,7 +47,7 @@ const products = [
     ar: { name: "شامبو مضاد للتساقط", description: "ينظف بلطف ويقوي", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "/images/products/prd 2 champo.png",
+    image: "/images/products/prd 2 champo.webp",
     category: "hair-care" as Category
   },
   // Oils
@@ -57,7 +57,7 @@ const products = [
     ar: { name: "زيت مضاد للتساقط", description: "مرطب، مقوٍ، مغذي", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "/images/products/imag prd 1.png",
+    image: "/images/products/imag prd 1.webp",
     category: "hair-care" as Category
   },
   // Anti Acne
@@ -250,6 +250,7 @@ export const ProductGrid = forwardRef<ProductGridHandle>(function ProductGrid(_,
                     src={product.image || "/placeholder.svg"}
                     alt={isAr ? product.ar.name : product.fr.name}
                     fill
+                    sizes="(min-width: 1024px) 25vw, 50vw"
                     className="object-cover boty-transition group-hover:scale-105"
                   />
                   {/* Badge */}

@@ -94,9 +94,10 @@ export function FeatureSection() {
             }`}
           >
             <Image
-              src="/images/redouan anouach .png"
+              src="/images/cosred-redouan-anouach.webp"
               alt={t("Redouan Anouach — Fondateur COSRED", "رضوان أنواش — المؤسس كوسريد")}
               fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover object-top"
             />
           </div>

@@ -77,7 +77,7 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
             <Image
-              src="/Logo COSRED – Produits naturels.png"
+              src="/cosred-logo.webp"
               alt="COSRED Maroc"
               width={140}
               height={48}

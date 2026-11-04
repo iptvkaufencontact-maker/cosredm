@@ -65,7 +65,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4">
               <Image
-                src="/Logo COSRED – Produits naturels.png"
+                src="/cosred-logo.webp"
                 alt="COSRED Maroc"
                 width={140}
                 height={48}

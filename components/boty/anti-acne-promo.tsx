@@ -40,9 +40,10 @@ export function AntiAcnePromo({ onDiscoverClick }: AntiAcnePromoProps) {
             className={"relative rounded-3xl overflow-hidden aspect-[4/5] boty-shadow transition-all duration-700 ease-out order-2 " + imgOrder + " " + (visible ? "opacity-100 translate-x-0" : "opacity-0 " + imgTranslate)}
           >
             <Image
-              src="/images/Crème anti-acné Cosred, soin botanique masculin.png"
+              src="/images/cosred-creme-anti-acne-botanique.webp"
               alt={t("Crème Anti-Acné COSRED — Soin botanique", "كريم مكافحة حب الشباب COSRED — عناية نباتية")}
               fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
           </div>

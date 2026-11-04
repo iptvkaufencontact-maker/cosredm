@@ -15,7 +15,7 @@ const products = [
     ar: { name: "باقة مكافحة التساقط الكاملة", description: "شامبو + زيت + قناع (3 في 1)", badge: "عرض" },
     price: 320,
     originalPrice: null,
-    image: "/images/products/pack .png",
+    image: "/images/products/pack .webp",
     category: "pack"
   },
   {
@@ -33,7 +33,7 @@ const products = [
     ar: { name: "قناع للشعر", description: "عناية عميقة وإصلاح", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "/images/products/prd 3 mask.png",
+    image: "/images/products/prd 3 mask.webp",
     category: "hair-care"
   },
   {
@@ -42,7 +42,7 @@ const products = [
     ar: { name: "شامبو مضاد للتساقط", description: "ينظف بلطف ويقوي", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "/images/products/prd 2 champo.png",
+    image: "/images/products/prd 2 champo.webp",
     category: "hair-care"
   },
   {
@@ -51,7 +51,7 @@ const products = [
     ar: { name: "زيت مضاد للتساقط", description: "مرطب، مقوٍ، مغذي", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "/images/products/imag prd 1.png",
+    image: "/images/products/imag prd 1.webp",
     category: "hair-care"
   },
   {
@@ -283,6 +283,7 @@ function ProductCard({
             src={product.image || "/placeholder.svg"}
             alt={pname}
             fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className={`object-cover boty-transition group-hover:scale-105 transition-opacity duration-500 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}

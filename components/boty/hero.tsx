@@ -3,9 +3,11 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { useLang } from "./lang-context"
+import { useCart } from "./cart-context"
 
 export function Hero() {
   const { isAr, t } = useLang()
+  const { itemCount } = useCart()
 
   return (
     <section
@@ -18,7 +20,7 @@ export function Hero() {
         loop
         playsInline
         preload="auto"
-        poster="/hero-poster.jpg"
+        poster="/hero-poster.webp"
         disablePictureInPicture
         className="absolute inset-0 w-full h-full object-cover"
         style={{ opacity: 0.65 }}
@@ -95,7 +97,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-10">
+      <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-3 z-10 ${itemCount > 0 ? 'hidden lg:flex' : 'flex'}`}>
         <span className={`text-[10px] tracking-[0.3em] uppercase font-medium ${isAr ? 'font-cairo' : 'font-sans'}`} style={{ color: '#CFDFBB', opacity: 0.6 }}>
           {t("Défiler", "مرري للأسفل")}
         </span>

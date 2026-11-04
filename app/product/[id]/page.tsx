@@ -30,7 +30,7 @@ const products: Record<string, {
     description: "Un pack tout-en-un qui combine notre Shampo, Huile et Masque Anti-Chute. Une solution complète pour fortifier, nourrir et régénérer vos cheveux dès la première utilisation.",
     price: 320,
     originalPrice: null,
-    image: "/images/products/pack .png",
+    image: "/images/products/pack .webp",
     sizes: ["Pack x3"],
     details: "Ce pack contient : 1 Shampo Anti-Chute (200ml) + 1 Huile Anti-Chute (50ml) + 1 Masque Capillaire (200ml). Formulé avec des ingrédients 100% naturels, ce trio agit en synergie pour stopper la chute, renforcer les racines et redonner éclat et vitalité à vos cheveux. Résultats visibles dès 4 semaines d'utilisation.",
     howToUse: "1. Appliquer le Shampo sur cheveux mouillés, masser et rincer. 2. Appliquer l'Huile sur le cuir chevelu, masser et laisser poser 30 min. 3. Appliquer le Masque après shampooing, laisser poser 10-15 min et rincer. Utiliser 2 à 3 fois par semaine pour de meilleurs résultats.",
@@ -44,7 +44,7 @@ const products: Record<string, {
     description: "Un masque capillaire riche et nourrissant, formulé pour réparer les cheveux abîmés, renforcer les fibres capillaires et apporter une hydratation intense du cuir chevelu jusqu'aux pointes.",
     price: 180,
     originalPrice: null,
-    image: "/images/products/prd 3 mask.png",
+    image: "/images/products/prd 3 mask.webp",
     sizes: ["200ml"],
     details: "Le Masque Capillaire COSRED est enrichi en beurre de karité, huile d'argan et kératine végétale. Il pénètre au cœur de la fibre capillaire pour réparer les dommages, réduire la casse et apporter force et brillance. Convient à tous types de cheveux, particulièrement les cheveux secs, cassants ou traités chimiquement.",
     howToUse: "Après le shampooing, appliquer généreusement sur les cheveux humides en insistant sur les longueurs et les pointes. Laisser poser 10 à 15 minutes. Rincer abondamment. Utiliser 1 à 2 fois par semaine.",
@@ -58,7 +58,7 @@ const products: Record<string, {
     description: "Un shampooing doux et efficace, spécialement formulé pour lutter contre la chute des cheveux. Il nettoie le cuir chevelu en profondeur tout en renforçant les racines et en stimulant la croissance capillaire.",
     price: 180,
     originalPrice: null,
-    image: "/images/products/prd 2 champo.png",
+    image: "/images/products/prd 2 champo.webp",
     sizes: ["200ml"],
     details: "Le Shampo Anti-Chute COSRED est enrichi en extraits de romarin, huile de ricin et biotine. Il stimule la microcirculation du cuir chevelu, renforce les bulbes pileux et réduit la chute dès les premières utilisations. Sa formule douce, sans sulfates agressifs, convient à tous les types de cheveux et peut être utilisée quotidiennement.",
     howToUse: "Appliquer sur cheveux mouillés, masser doucement le cuir chevelu pendant 2 à 3 minutes pour activer la circulation. Rincer abondamment. Répéter si nécessaire. Peut être utilisé quotidiennement.",
@@ -72,7 +72,7 @@ const products: Record<string, {
     description: "Une huile capillaire précieuse, 100% naturelle, qui nourrit en profondeur le cuir chevelu, renforce les racines et prévient la chute des cheveux. Formulée avec les meilleurs extraits botaniques du Maroc.",
     price: 180,
     originalPrice: null,
-    image: "/images/products/imag prd 1.png",
+    image: "/images/products/imag prd 1.webp",
     sizes: ["50ml"],
     details: "L'Huile Anti-Chute COSRED combine l'huile d'argan marocaine, l'huile de ricin et l'huile essentielle de romarin pour un soin capillaire complet. Elle pénètre rapidement sans alourdir les cheveux, stimule la croissance capillaire et apporte brillance et souplesse. Idéale pour les massages du cuir chevelu avant chaque shampooing.",
     howToUse: "Verser quelques gouttes dans la paume, frotter les mains et masser doucement le cuir chevelu en mouvements circulaires pendant 5 minutes. Laisser poser au minimum 30 minutes (ou toute une nuit pour un soin intensif). Rincer avec le Shampo Anti-Chute COSRED.",
@@ -428,6 +428,7 @@ export default function ProductPage() {
                 src={product.image || "/placeholder.svg"}
                 alt={isAr ? arData.name : product.name}
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
                 priority
               />
@@ -727,6 +728,7 @@ export default function ProductPage() {
                             src={p.image || "/placeholder.svg"}
                             alt={pName}
                             fill
+                            sizes="(min-width: 768px) 25vw, 50vw"
                             className="object-cover boty-transition group-hover:scale-105"
                           />
                           {p.originalPrice && (

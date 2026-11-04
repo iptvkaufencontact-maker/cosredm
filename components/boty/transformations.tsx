@@ -10,7 +10,7 @@ const transformationsData = [
     title1: { fr: "Taches", ar: "بقع" },
     title2: { fr: "effacées", ar: "ممحوة" },
     title3: { fr: "peau nette & fraîche", ar: "بشرة نقية وحيوية" },
-    image: "/images/cosred-avant-apres-joue3-1080x1080.png",
+    image: "/images/cosred-avant-apres-joue3-1080x1080.webp",
     name: { fr: "Zineb – Casablanca", ar: "زينب – الدار البيضاء" },
     review: {
       fr: "Les taches sur mes joues ont fondu. Ma peau est beaucoup plus nette et fraîche qu'avant.",
@@ -22,7 +22,7 @@ const transformationsData = [
     title1: { fr: "Front", ar: "الجبهة" },
     title2: { fr: "transformé", ar: "متحول" },
     title3: { fr: "résultats visibles", ar: "نتائج مرئية" },
-    image: "/images/cosred-avant-apres-front2-1080x1080.png",
+    image: "/images/cosred-avant-apres-front2-1080x1080.webp",
     name: { fr: "Salma – Fès", ar: "سلمى – فاس" },
     review: {
       fr: "Résultats visibles dès la première semaine. Mon front est lisse et éclatant. Je recommande vivement !",
@@ -96,6 +96,7 @@ export function Transformations() {
                     src={item.image}
                     alt={t(item.title1.fr, item.title1.ar)}
                     fill
+                    sizes="(min-width: 768px) 320px, (min-width: 640px) 288px, 256px"
                     className="object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-500"
                   />
 
