@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Instagram, Facebook, Twitter } from "lucide-react"
+import { Instagram, Facebook } from "lucide-react"
 import { useLang } from "./lang-context"
 
 const footerLinks = {
@@ -79,10 +79,13 @@ export function Footer() {
               )}
             </p>
             <div className="flex gap-4">
-              {[{ Icon: Instagram, label: 'Instagram' }, { Icon: Facebook, label: 'Facebook' }, { Icon: Twitter, label: 'Twitter' }].map(({ Icon, label }) => (
+              {[
+                { Icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/cosred.maroc/' },
+                { Icon: Facebook, label: 'Facebook', href: 'https://web.facebook.com/profile.php?id=61569965529599' },
+              ].map(({ Icon, label, href }) => (
                 <a
                   key={label}
-                  href="https://x.com/Kerroudjm"
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-sm flex items-center justify-center boty-transition"
