@@ -134,6 +134,20 @@ const products: Record<string, {
     howToUse: "Appliquer une noisette de produit sur des aisselles propres et sèches. Masser doucement jusqu'à absorption complète. Utiliser matin et soir pour une protection optimale.",
     ingredients: "Cocos Nucifera Oil, Sodium Bicarbonate, Zea Mays Starch, Butyrospermum Parkii Butter, Salvia Officinalis (Sage) Oil, Tocopherol.",
     delivery: "Livraison gratuite au Maroc. Toutes les commandes sont expédiées dans un délai de 1 à 2 jours ouvrables. Retours acceptés dans les 7 jours si le produit est non ouvert."
+  },
+  "cosred-pack-ouverture-peau": {
+    id: "cosred-pack-ouverture-peau",
+    name: "Pack Ouverture de Peau",
+    tagline: "Le kit complet pour une peau claire et lumineuse",
+    description: "Un pack complet d'ouverture de peau qui nettoie en profondeur, élimine les cellules mortes et unifie le teint. Une routine complète pour révéler une peau nette, douce et éclatante dès les premières utilisations.",
+    price: 280,
+    originalPrice: 350,
+    image: "/images/products/pack lbechra.webp",
+    sizes: ["Pack x3"],
+    details: "Ce pack contient un ensemble complet de soins pour l'ouverture et l'éclaircissement de la peau : une crème ouvrante, un gommage exfoliant doux et un savon clarifiant. Formulés avec des ingrédients 100% naturels, ils agissent en synergie pour débarrasser la peau des impuretés, éliminer les cellules mortes et uniformiser le teint. Convient à toutes les zones du corps et du visage. Résultats visibles dès 2 semaines d'utilisation.",
+    howToUse: "1. Nettoyer la peau à l'eau tiède. 2. Appliquer le gommage une fois par semaine en massant doucement afin d'éliminer les cellules mortes. 3. Appliquer la crème ouvrante sur les zones concernées en massant jusqu'à absorption complète. 4. Utiliser le savon clarifiant matin et soir. Protéger impérativement la peau du soleil pendant le traitement.",
+    ingredients: "Aqua, Butyrospermum Parkii Butter, Glycerin, Argania Spinosa Kernel Oil, Sodium Bicarbonate, Zea Mays Starch, Citrus Limon Peel Oil, Carica Papaya Extract, Niacinamide, Panthenol, Tocopherol.",
+    delivery: "Livraison gratuite au Maroc. Toutes les commandes sont expédiées dans un délai de 1 à 2 jours ouvrables. Retours acceptés dans les 7 jours si le produit est non ouvert."
   }
 }
 
@@ -305,6 +319,15 @@ export default function ProductPage() {
       details: "تحتوي هذه الباقة الثنائية على مزيلَي عرق طبيعيَّين بالمريمية. مصاغَان ببيكربونات الصودا الطبيعية ونشا الذرة وزيت المريمية العطري، يمتصان الرطوبة ويحيّدان البكتيريا المسببة للروائح. ملمس ناعم لا يترك آثاراً بيضاء. مثالي للعائلة بأكملها.",
       howToUse: "ضعي حبة كستناء من المنتج على إبطين نظيفين وجافين. دلكي بلطف حتى الامتصاص الكامل. استخدمي صباحاً ومساءً لحماية مثالية.",
       ingredients: "زيت جوز الهند، بيكربونات الصودا، نشا الذرة، زبدة الشيا، زيت المريمية العطري، توكوفيرول.",
+      delivery: "توصيل مجاني بالمغرب. جميع الطلبات تشحن خلال 1 إلى 2 أيام عمل. الإرجاع مقبول خلال 7 أيام إذا كان المنتج غير مفتوح."
+    },
+    "cosred-pack-ouverture-peau": {
+      name: "باقة تفتيح البشرة",
+      tagline: "الطقم الكامل لبشرة صافية ومشرقة",
+      description: "باقة كاملة لتفتيح البشرة تنظف بعمق، تزيل الخلايا الميتة وتوحّد لون البشرة. روتين متكامل ليكشف عن بشرة نقية، ناعمة ومتألقة منذ أول استخدام.",
+      details: "تحتوي هذه الباقة على طقم كامل من العناية لتفتيح وتوضيح البشرة : كريم مفتّح، مقشّر لطيف وصابون موحّد للون. مصممة بمكونات طبيعية 100٪، تعمل بتناغم لتنظيف البشرة من الشوائب، إزالة الخلايا الميتة وتوحيد لون البشرة. تناسب جميع مناطق الجسم والوجه. نتائج واضحة منذ أسبوعين من الاستخدام.",
+      howToUse: "1. نظفي البشرة بالماء الفاتر. 2. ضعي المقشّر مرة في الأسبوع مع التدليك بلطف لإزالة الخلايا الميتة. 3. ضعي الكريم المفتّح على المناطق المعنية مع التدليك حتى الامتصاص الكامل. 4. استخدمي الصابون الموحّد صباحاً ومساءً. احرصي على حماية البشرة من الشمس أثناء العلاج.",
+      ingredients: "ماء، زبدة الشيا، جليسرين، زيت نواة الأرغان، بيكربونات الصودا، نشا الذرة، زيت قشور الليمون، مستخلص البابايا، نياسيناميد، بانثينول، توكوفيرول.",
       delivery: "توصيل مجاني بالمغرب. جميع الطلبات تشحن خلال 1 إلى 2 أيام عمل. الإرجاع مقبول خلال 7 أيام إذا كان المنتج غير مفتوح."
     }
   }

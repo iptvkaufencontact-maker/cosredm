@@ -10,6 +10,7 @@ import { DeodorantPromo } from "@/components/boty/deodorant-promo"
 import { StatsBar } from "@/components/boty/stats-bar"
 import { AntiAcnePromo } from "@/components/boty/anti-acne-promo"
 import { HairCarePromo } from "@/components/boty/hair-care-promo"
+import { OuverturePeauPromo } from "@/components/boty/ouverture-peau-promo"
 import { Transformations } from "@/components/boty/transformations"
 import { TrustBar } from "@/components/boty/trust-bar"
 import { Footer } from "@/components/boty/footer"
@@ -28,8 +29,9 @@ export default function HomePage() {
       <FeatureSection />
       <StatsBar />
       <DeodorantPromo onDiscoverClick={() => productGridRef.current?.scrollAndSelect("deodorants")} />
-      <AntiAcnePromo onDiscoverClick={() => productGridRef.current?.scrollAndSelect("anti-acne")} />
+      <AntiAcnePromo onDiscoverClick={() => productGridRef.current?.scrollAndSelect("soins-peau")} />
       <HairCarePromo onDiscoverClick={() => productGridRef.current?.scrollAndSelect("hair-care")} />
+      <OuverturePeauPromo onDiscoverClick={() => productGridRef.current?.scrollAndSelect("soins-peau")} />
       <Transformations />
       <TrustBar />
       <Footer />

@@ -12,7 +12,7 @@ const footerLinks = {
     items: [
       { fr: "Tous les produits", ar: "جميع المنتجات", href: "/shop" },
       { fr: "Soins des cheveux", ar: "العناية بالشعر", href: "/shop" },
-      { fr: "Anti-acné", ar: "مكافحة حب الشباب", href: "/shop" },
+      { fr: "Soins de la peau", ar: "العناية بالبشرة", href: "/shop" },
       { fr: "Déodorants", ar: "مزيلات العرق", href: "/shop" },
       { fr: "Packs", ar: "مجموعات", href: "/shop" }
     ]

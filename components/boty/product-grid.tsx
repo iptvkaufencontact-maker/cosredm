@@ -8,7 +8,7 @@ import { useCart } from "./cart-context"
 import { useLang } from "./lang-context"
 import { motion } from "motion/react"
 
-type Category = "all" | "pack" | "hair-care" | "anti-acne" | "deodorants"
+type Category = "all" | "pack" | "hair-care" | "soins-peau" | "deodorants"
 
 const products = [
   // Packs
@@ -29,6 +29,15 @@ const products = [
     originalPrice: 260,
     image: "/images/products/cosred-deodorants-sage-duo-1080.webp",
     category: "pack" as Category
+  },
+  {
+    id: "cosred-pack-ouverture-peau",
+    fr: { name: "Pack Ouverture de Peau", description: "Kit complet d'ouverture de peau", badge: "Promo" },
+    ar: { name: "باقة تفتيح البشرة", description: "طقم كامل لتفتيح البشرة", badge: "عرض" },
+    price: 280,
+    originalPrice: 350,
+    image: "/images/products/pack lbechra.webp",
+    category: "soins-peau" as Category
   },
   // Masques
   {
@@ -68,7 +77,7 @@ const products = [
     price: 200,
     originalPrice: 300,
     image: "/images/products/cosred-anti-acne-creme-sage-big-1080.webp",
-    category: "anti-acne" as Category
+    category: "soins-peau" as Category
   },
   // Deodorants
   {
@@ -95,7 +104,7 @@ const categories = [
   { value: "all" as Category, fr: "Tous", ar: "الكل" },
   { value: "pack" as Category, fr: "Packs", ar: "مجموعات" },
   { value: "hair-care" as Category, fr: "Soins des cheveux", ar: "العناية بالشعر" },
-  { value: "anti-acne" as Category, fr: "Anti-acné", ar: "مكافحة حب الشباب" },
+  { value: "soins-peau" as Category, fr: "Soins de la peau", ar: "العناية بالبشرة" },
   { value: "deodorants" as Category, fr: "Déodorants", ar: "مزيلات العرق" }
 ]
 
