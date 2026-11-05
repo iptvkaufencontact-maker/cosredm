@@ -8,6 +8,7 @@ import { ChevronLeft, Minus, Plus, ChevronDown, Leaf, Heart, Award, Recycle, Sta
 import { Header } from "@/components/boty/header"
 import { Footer } from "@/components/boty/footer"
 import { useLang } from "@/components/boty/lang-context"
+import { WhatsAppButton } from "@/components/boty/whatsapp-button"
 
 const products: Record<string, {
   id: string
@@ -613,6 +614,7 @@ export default function ProductPage() {
                           isAr ? "تأكيد الطلب الآن" : "Confirmer la commande"
                         )}
                       </button>
+                      <WhatsAppButton />
                     </div>
                   </form>
                 </div>

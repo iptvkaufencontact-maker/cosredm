@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/drawer"
 import { useCart } from "./cart-context"
 import { useLang } from "./lang-context"
+import { WhatsAppButton } from "./whatsapp-button"
 
 type Step = "cart" | "checkout" | "success"
 
@@ -294,6 +295,7 @@ export function CartDrawer() {
                   isAr ? "تأكيد الطلب الآن" : "Confirmer la commande"
                 )}
               </button>
+              <WhatsAppButton />
             </DrawerFooter>
           </>
         )}
