@@ -1,40 +1,9 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Bodoni_Moda, Raleway, Cormorant_Garamond, Cairo } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { CartProvider } from '@/components/boty/cart-context'
 import { LangProvider } from '@/components/boty/lang-context'
 import './globals.css'
-
-const raleway = Raleway({ 
-  subsets: ["latin"],
-  variable: '--font-raleway',
-  weight: ['300', '400', '500', '600'],
-  display: 'swap',
-});
-
-const bodoniModa = Bodoni_Moda({ 
-  subsets: ["latin"],
-  variable: '--font-bodoni',
-  weight: ['400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-});
-
-const cormorantGaramond = Cormorant_Garamond({ 
-  subsets: ["latin"],
-  variable: '--font-cormorant',
-  weight: ['300', '400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-});
-
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: '--font-cairo',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'COSRED MAROC — Beauté & Soins Naturels',
@@ -80,8 +49,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
       </head>
-      <body suppressHydrationWarning className={`${raleway.variable} ${bodoniModa.variable} ${cormorantGaramond.variable} ${cairo.variable} font-sans antialiased`}>
+      <body suppressHydrationWarning className="font-sans antialiased">
         <LangProvider>
           <CartProvider>
             {children}
