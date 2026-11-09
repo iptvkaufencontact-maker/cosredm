@@ -100,7 +100,7 @@ export function HairCarePromo({ onDiscoverClick }: HairCarePromoProps) {
             className={"relative rounded-3xl overflow-hidden aspect-[4/5] boty-shadow transition-all duration-700 ease-out delay-200 " + imgOrder + " " + (visible ? "opacity-100 translate-x-0" : "opacity-0 " + imgTranslate)}
           >
             <Image
-              src="/images/Gamme capillaire COSRED Maroc botanique.webp"
+              src="https://ik.imagekit.io/p8m8ubkzs/cosred/pack%20.webp?updatedAt=1794246920331"
               alt={t("Gamme capillaire COSRED — Shampo, Huile & Masque", "مجموعة العناية بالشعر COSRED — شامبو، زيت و قناع")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

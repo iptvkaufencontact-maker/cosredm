@@ -42,7 +42,6 @@
   /* Polices (chargées via <link> Google Fonts dans layout.tsx) */
   --font-raleway: 'Raleway', sans-serif;
   --font-bodoni: 'Bodoni Moda', serif;
-  --font-cormorant: 'Cormorant Garamond', serif;
   --font-cairo: 'Cairo', sans-serif;
 }
 

@@ -19,15 +19,14 @@ export function Hero() {
         muted
         loop
         playsInline
-        preload="auto"
-        poster="/hero-poster.webp"
+        preload="metadata"
         disablePictureInPicture
         className="absolute inset-0 w-full h-full object-cover"
         style={{ opacity: 0.65 }}
         ref={(el) => { if (el) { el.muted = true; el.defaultMuted = true; } }}
       >
-        <source src="/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
-        <source src="/hero-video.mp4" type="video/mp4" />
+        <source src="https://ik.imagekit.io/p8m8ubkzs/cosred/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
+        <source src="https://ik.imagekit.io/p8m8ubkzs/cosred/hero-video.mp4" type="video/mp4" />
       </video>
 
       <div className="absolute inset-0 bg-gradient-to-br from-[#1E3D30]/50 via-[#1A3528]/30 to-[#132A21]/50 z-[1]" />
