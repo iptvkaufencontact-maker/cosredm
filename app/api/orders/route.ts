@@ -1,6 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const PHONE_RE = /^(\+212|0)(5|6|7)[0-9]{8}$/;
+const PHONE_RE = /^0(5|6|7)[0-9]{8}$/;
+
+// يقبل الأرقام كما يكتبها الزبون مثل "06 12 34 56 78" أو "0612-345678"
+// أو "+212 612 345 678" أو "00212612345678" ويعيدها نظيفة "0612345678".
+function normalizePhone(raw: string): string {
+  let s = raw.replace(/[^\d+]/g, '');
+  if (s.startsWith('+212')) s = '0' + s.slice(4);
+  else if (s.startsWith('00212')) s = '0' + s.slice(5);
+  else if (s.startsWith('212')) s = '0' + s.slice(3);
+  return s;
+}
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
@@ -18,7 +28,8 @@ export async function POST(req: NextRequest) {
   if (typeof nom !== 'string' || nom.trim().length < 3) {
     errors.push('nom must be at least 3 characters');
   }
-  if (typeof telephone !== 'string' || !PHONE_RE.test(telephone.trim())) {
+  const phone = typeof telephone === 'string' ? normalizePhone(telephone) : '';
+  if (!PHONE_RE.test(phone)) {
     errors.push('telephone must match Moroccan format (06/07/05 + 8 digits or +212…)');
   }
   if (typeof produit !== 'string' || produit.trim().length === 0) {
@@ -51,7 +62,7 @@ export async function POST(req: NextRequest) {
   const payload = JSON.stringify({
     token: webhookToken,
     nom: String(nom).trim(),
-    telephone: String(telephone).trim(),
+    telephone: phone,
     produit: String(produit).trim(),
     quantite: qty,
     prix: price,
@@ -60,7 +71,7 @@ export async function POST(req: NextRequest) {
     notes: String(notes ?? '').trim(),
   });
 
-  // ── POST to Apps Script, follow the 302 redirect manually ───────────────────
+  // ── POST to Apps Script, then read back the script's real result ────────────
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 10_000);
 
@@ -74,21 +85,52 @@ export async function POST(req: NextRequest) {
     });
 
   try {
-    let res = await doPost(webhookUrl);
+    const res = await doPost(webhookUrl);
 
-    // Apps Script /exec always 302-redirects to the actual worker URL.
-    // Follow it with the same POST body so the script executes.
-    if (res.status === 302 || res.status === 301) {
+    // Apps Script /exec ردّها 302 إلى الرابط الذي يُخدَّم منه ردّ السكربت.
+    // السكربت يكون قد كتب الصف فعلاً، ونقرأ الردّ بـ GET لنعرف النتيجة الحقيقية
+    // {"ok":true,"id":...} أو {"ok":false,"error":"..."}.
+    let raw = '';
+    if (res.status >= 300 && res.status < 400) {
       const location = res.headers.get('location');
       if (location) {
-        res = await doPost(location);
+        try {
+          const resultRes = await fetch(location, {
+            method: 'GET',
+            signal: AbortSignal.timeout(5_000),
+          });
+          raw = await resultRes.text();
+        } catch {
+          raw = '';
+        }
       }
+    } else {
+      raw = await res.text();
     }
 
-    // ✅ After the second POST the script has already saved the row.
-    // Return success regardless of what Google sends back.
-    console.log('[orders] Apps Script final status:', res.status);
-    return NextResponse.json({ ok: true, id: null }, { status: 200 });
+    let result: { ok?: boolean; id?: number | string | null; error?: string } | null = null;
+    try {
+      result = JSON.parse(raw);
+    } catch {
+      result = null;
+    }
+
+    if (result?.ok === false) {
+      console.error('[orders] Apps Script rejected the order:', result.error);
+      return NextResponse.json(
+        { ok: false, error: result.error ?? 'script rejected the order' },
+        { status: 502 }
+      );
+    }
+
+    if (result?.ok === true) {
+      return NextResponse.json({ ok: true, id: result.id ?? null }, { status: 200 });
+    }
+
+    // الصف يُكتب عند تنفيذ السكربت، لذا إذا تعذّر قراءة الردّ نُبلّغ بالنجاح
+    // مع وسم unverified بدل إخفاء المشكل.
+    console.warn('[orders] Could not read Apps Script result:', raw.slice(0, 200) || '(empty)');
+    return NextResponse.json({ ok: true, id: null, warning: 'unverified' }, { status: 200 });
 
   } catch (err: unknown) {
     const isTimeout = err instanceof Error && err.name === 'AbortError';
