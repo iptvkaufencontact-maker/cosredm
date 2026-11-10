@@ -10,7 +10,7 @@ const transformationsData = [
     title1: { fr: "Taches", ar: "بقع" },
     title2: { fr: "effacées", ar: "ممحوة" },
     title3: { fr: "peau nette & fraîche", ar: "بشرة نقية وحيوية" },
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-avant-apres-joue3-1080x1080.webp?updatedAt=1794246888920",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-avant-apres-joue3-1080x1080_4_11zon.webp",
     name: { fr: "Zineb – Casablanca", ar: "زينب – الدار البيضاء" },
     review: {
       fr: "Les taches sur mes joues ont fondu. Ma peau est beaucoup plus nette et fraîche qu'avant.",
@@ -22,7 +22,7 @@ const transformationsData = [
     title1: { fr: "Front", ar: "الجبهة" },
     title2: { fr: "transformé", ar: "متحول" },
     title3: { fr: "résultats visibles", ar: "نتائج مرئية" },
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-avant-apres-front2-1080x1080.webp?updatedAt=1794246887899",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-avant-apres-front2-1080x1080_3_11zon.webp",
     name: { fr: "Salma – Fès", ar: "سلمى – فاس" },
     review: {
       fr: "Résultats visibles dès la première semaine. Mon front est lisse et éclatant. Je recommande vivement !",

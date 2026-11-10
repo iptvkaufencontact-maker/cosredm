@@ -15,7 +15,7 @@ const products = [
     ar: { name: "باقة مكافحة التساقط الكاملة", description: "شامبو + زيت + قناع (3 في 1)", badge: "عرض" },
     price: 320,
     originalPrice: null,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/pack%20.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/pack%20_13_11zon.webp",
     category: "pack"
   },
   {
@@ -24,7 +24,7 @@ const products = [
     ar: { name: "ثنائي مزيل العرق بالمريمية", description: "ثنائي مزيل عرق طبيعي بالمريمية", badge: "عرض" },
     price: 200,
     originalPrice: 260,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-deodorants-sage-duo-1080.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-deodorants-sage-duo-1080_8_11zon.webp",
     category: "pack"
   },
   {
@@ -33,7 +33,7 @@ const products = [
     ar: { name: "باقة تفتيح البشرة", description: "طقم كامل لتفتيح البشرة", badge: "عرض" },
     price: 280,
     originalPrice: 350,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/pack%20lbechra.jpeg",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/pack%20lbechra_14_11zon.webp",
     category: "soins-peau"
   },
   {
@@ -42,7 +42,7 @@ const products = [
     ar: { name: "قناع للشعر", description: "عناية عميقة وإصلاح", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/prd%203%20mask.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/prd%203%20mask_16_11zon.webp",
     category: "hair-care"
   },
   {
@@ -51,7 +51,7 @@ const products = [
     ar: { name: "شامبو مضاد للتساقط", description: "ينظف بلطف ويقوي", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/prd%202%20champo.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/prd%202%20champo_15_11zon.webp",
     category: "hair-care"
   },
   {
@@ -60,7 +60,7 @@ const products = [
     ar: { name: "زيت مضاد للتساقط", description: "مرطب، مقوٍ، مغذي", badge: "جديد" },
     price: 180,
     originalPrice: null,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/imag%20prd%201.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/imag%20prd%201_17_11zon.webp",
     category: "hair-care"
   },
   {
@@ -69,7 +69,7 @@ const products = [
     ar: { name: "كريم مكافحة حب الشباب", description: "علاج موجه وفعال", badge: "جديد" },
     price: 200,
     originalPrice: 300,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-anti-acne-creme-sage-big-1080.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-anti-acne-creme-sage-big-1080_2_11zon.webp",
     category: "soins-peau"
   },
   {
@@ -78,7 +78,7 @@ const products = [
     ar: { name: "مزيل عرق الفواكه الحمراء", description: "حماية انتعاش 24 ساعة", badge: "جديد" },
     price: 130,
     originalPrice: null,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-deodorant-fruits-rouges-1080.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-deodorant-fruits-rouges-1080_7_11zon.webp",
     category: "deodorants"
   },
   {
@@ -87,7 +87,7 @@ const products = [
     ar: { name: "مزيل عرق الليمون والنعناع", description: "انتعاش قوي ومنقي", badge: "جديد" },
     price: 130,
     originalPrice: null,
-    image: "https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-deodorant-citron-menthe-1080.webp",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-deodorant-citron-menthe-1080_6_11zon.webp",
     category: "deodorants"
   }
 ]

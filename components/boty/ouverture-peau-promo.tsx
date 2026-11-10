@@ -40,7 +40,7 @@ export function OuverturePeauPromo({ onDiscoverClick }: OuverturePeauPromoProps)
             className={"relative rounded-3xl overflow-hidden aspect-[4/5] boty-shadow transition-all duration-700 ease-out order-2 " + imgOrder + " " + (visible ? "opacity-100 translate-x-0" : "opacity-0 " + imgTranslate)}
           >
             <Image
-              src="https://ik.imagekit.io/p8m8ubkzs/cosred/pack%20lbechra.jpeg"
+              src="https://ik.imagekit.io/p8m8ubkzs/new%20cosred/pack%20lbechra_14_11zon.webp"
               alt={t("Pack Ouverture de Peau COSRED — Soin éclat de la peau", "باقة تفتيح البشرة COSRED — عناية بإشراق البشرة")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

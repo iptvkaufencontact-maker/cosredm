@@ -94,7 +94,7 @@ export function FeatureSection() {
             }`}
           >
             <Image
-              src="https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-redouan-anouach.webp?updatedAt=1794246888842"
+              src="https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-redouan-anouach_11_11zon.webp"
               alt={t("Redouan Anouach — Fondateur COSRED", "رضوان أنواش — المؤسس كوسريد")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

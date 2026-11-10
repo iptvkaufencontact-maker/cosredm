@@ -40,7 +40,7 @@ export function AntiAcnePromo({ onDiscoverClick }: AntiAcnePromoProps) {
             className={"relative rounded-3xl overflow-hidden aspect-[4/5] boty-shadow transition-all duration-700 ease-out order-2 " + imgOrder + " " + (visible ? "opacity-100 translate-x-0" : "opacity-0 " + imgTranslate)}
           >
             <Image
-              src="https://ik.imagekit.io/p8m8ubkzs/cosred/cosred-creme-anti-acne-botanique.webp?updatedAt=1794246889378"
+              src="https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-creme-anti-acne-botanique_5_11zon.webp"
               alt={t("Crème Anti-Acné COSRED — Soin botanique", "كريم مكافحة حب الشباب COSRED — عناية نباتية")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
