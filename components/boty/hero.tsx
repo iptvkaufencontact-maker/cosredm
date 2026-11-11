@@ -1,9 +1,15 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { useLang } from "./lang-context"
 import { useCart } from "./cart-context"
+
+// Image (WebP légère) affichée en fond du hero.
+// ⚠️ Remplace uniquement cette constante par l'URL de ta propre image.
+const HERO_POSTER =
+  "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-publicite-naturelle-maroc_10_11zon.webp"
 
 export function Hero() {
   const { isAr, t } = useLang()
@@ -14,23 +20,18 @@ export function Hero() {
       className="relative min-h-screen flex items-center overflow-hidden boty-grain"
       style={{ backgroundColor: '#1E3D30' }}
     >
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        disablePictureInPicture
-        className="absolute inset-0 w-full h-full object-cover"
+      <Image
+        src={HERO_POSTER}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
         style={{ opacity: 0.65 }}
-        ref={(el) => { if (el) { el.muted = true; el.defaultMuted = true; } }}
-      >
-        <source src="https://ik.imagekit.io/p8m8ubkzs/cosred/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
-        <source src="https://ik.imagekit.io/p8m8ubkzs/cosred/hero-video.mp4" type="video/mp4" />
-      </video>
+      />
 
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1E3D30]/50 via-[#1A3528]/30 to-[#132A21]/50 z-[1]" />
-      <div className="absolute bottom-0 left-0 right-0 h-[40%] bg-gradient-to-t from-[#132A21]/90 to-transparent z-[2]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1E3D30]/55 via-[#1A3528]/35 to-[#132A21]/55 z-[1]" />
+      <div className="absolute bottom-0 left-0 right-0 h-[62%] bg-gradient-to-t from-[#06150E] via-[#0E271C]/85 to-transparent z-[2]" />
       <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#CFDFBB]/20 to-transparent z-[2]" />
       <div className="absolute right-8 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#CFDFBB]/20 to-transparent z-[2]" />
 

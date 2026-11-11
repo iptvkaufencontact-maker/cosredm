@@ -100,7 +100,7 @@ export function DeodorantPromo({ onDiscoverClick }: DeodorantPromoProps) {
             className={"relative rounded-3xl overflow-hidden aspect-[4/5] boty-shadow transition-all duration-700 ease-out delay-200 " + imgOrder + " " + (visible ? "opacity-100 translate-x-0" : "opacity-0 " + imgTranslate)}
           >
             <Image
-              src="https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-publicite-naturelle-maroc_10_11zon.webp"
+              src="https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-publicite-naturelle-maroc_10_11zon.webp?updatedAt=1794434291438"
               alt={t("Déodorants naturels COSRED au Maroc", "مزيلات عرق طبيعية COSRED بالمغرب")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
