@@ -26,14 +26,14 @@ const products: Record<string, {
 }> = {
   "cosred-pack-complet": {
     id: "cosred-pack-complet",
-    name: "Pack Anti-Chute Complet",
+    name: "Pack Anti-Chute Complet + Sérum Nutrition Cadeau",
     tagline: "Le rituel complet contre la chute des cheveux",
-    description: "Un pack tout-en-un qui combine notre Shampo, Huile et Masque Anti-Chute. Une solution complète pour fortifier, nourrir et régénérer vos cheveux dès la première utilisation.",
-    price: 320,
+    description: "Un pack tout-en-un qui combine notre Shampo, Huile et Masque Anti-Chute, avec un Sérum Nutrition Cheveux en cadeau. Une solution complète pour fortifier, nourrir et régénérer vos cheveux dès la première utilisation.",
+    price: 290,
     originalPrice: null,
-    image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/pack%20_13_11zon.webp?updatedAt=1794434288910",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/Gamme%20capillaire%20COsRED%20Maroc%20au%20naturel.png",
     sizes: ["Pack x3"],
-    details: "Ce pack contient : 1 Shampo Anti-Chute (200ml) + 1 Huile Anti-Chute (50ml) + 1 Masque Capillaire (200ml). Formulé avec des ingrédients 100% naturels, ce trio agit en synergie pour stopper la chute, renforcer les racines et redonner éclat et vitalité à vos cheveux. Résultats visibles dès 4 semaines d'utilisation.",
+    details: "Ce pack contient : 1 Shampo Anti-Chute (200ml) + 1 Huile Anti-Chute (50ml) + 1 Masque Capillaire (200ml) + 1 Sérum Nutrition Cheveux en cadeau. Formulé avec des ingrédients 100% naturels, ce trio agit en synergie pour stopper la chute, renforcer les racines et redonner éclat et vitalité à vos cheveux. Résultats visibles dès 4 semaines d'utilisation.",
     howToUse: "1. Appliquer le Shampo sur cheveux mouillés, masser et rincer. 2. Appliquer l'Huile sur le cuir chevelu, masser et laisser poser 30 min. 3. Appliquer le Masque après shampooing, laisser poser 10-15 min et rincer. Utiliser 2 à 3 fois par semaine pour de meilleurs résultats.",
     ingredients: "Shampo : Aqua, Coco-Glucoside, Argan Oil, Rosemary Extract. Huile : Argania Spinosa Kernel Oil, Ricinus Communis Oil, Rosmarinus Officinalis Oil. Masque : Aqua, Butyrospermum Parkii Butter, Argan Oil, Keratin, Panthenol.",
     delivery: "Livraison gratuite au Maroc. Toutes les commandes sont expédiées dans un délai de 1 à 2 jours ouvrables. Retours acceptés dans les 7 jours si le produit est non ouvert."
@@ -85,7 +85,7 @@ const products: Record<string, {
     name: "Soin Anti-Acné",
     tagline: "Traitement ciblé et efficace pour une peau nette",
     description: "Une crème purifiante et apaisante qui cible les imperfections, réduit les rougeurs et prévient l'apparition de nouveaux boutons sans assécher la peau.",
-    price: 200,
+    price: 180,
     originalPrice: 300,
     image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-anti-acne-creme-sage-big-1080_2_11zon.webp",
     sizes: ["50ml"],
@@ -99,7 +99,7 @@ const products: Record<string, {
     name: "Déodorant Fruits Rouges",
     tagline: "Protection fraîcheur 24h au parfum fruité",
     description: "Un déodorant 100% naturel sans sels d'aluminium, qui neutralise efficacement les odeurs tout en laissant un parfum gourmand et rafraîchissant de fruits rouges.",
-    price: 130,
+    price: 180,
     originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorant-fruits-rouges-1080_7_11zon.webp?updatedAt=1794434290398",
     sizes: ["50ml"],
@@ -113,7 +113,7 @@ const products: Record<string, {
     name: "Déodorant Citron Menthe",
     tagline: "Fraîcheur intense et purifiante",
     description: "Un déodorant naturel formulé sans sels d'aluminium pour une protection longue durée. Son parfum pétillant de citron et de menthe apporte une sensation de fraîcheur immédiate.",
-    price: 130,
+    price: 180,
     originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorant-citron-menthe-1080_6_11zon.webp?updatedAt=1794434291264",
     sizes: ["50ml"],
@@ -127,8 +127,8 @@ const products: Record<string, {
     name: "Déodorant Sage Duo",
     tagline: "Le duo naturel à la sauge pour une fraîcheur durable",
     description: "Un pack duo de déodorants naturels 100% sans sels d'aluminium, enrichis à l'huile essentielle de sauge purifiante. Protège efficacement contre les mauvaises odeurs tout en prenant soin de votre peau.",
-    price: 200,
-    originalPrice: 260,
+    price: 350,
+    originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorants-sage-duo-1080_8_11zon.webp?updatedAt=1794434291016",
     sizes: ["Duo x2"],
     details: "Ce pack duo contient 2 déodorants naturels à la sauge. Formulés avec du bicarbonate de soude naturel, de l'amidon de maïs et de l'huile essentielle de sauge, ils absorbent l'humidité et neutralisent les bactéries responsables des mauvaises odeurs. Texture fondante, sans traces blanches. Idéal pour toute la famille.",
@@ -150,6 +150,12 @@ const products: Record<string, {
     ingredients: "Aqua, Butyrospermum Parkii Butter, Glycerin, Argania Spinosa Kernel Oil, Sodium Bicarbonate, Zea Mays Starch, Citrus Limon Peel Oil, Carica Papaya Extract, Niacinamide, Panthenol, Tocopherol.",
     delivery: "Livraison gratuite au Maroc. Toutes les commandes sont expédiées dans un délai de 1 à 2 jours ouvrables. Retours acceptés dans les 7 jours si le produit est non ouvert."
   }
+}
+
+const bundleOffers: Record<string, { bundle2: number; savings: number }> = {
+  "cosred-pack-complet": { bundle2: 550, savings: 30 },
+  "cosred-anti-acne": { bundle2: 350, savings: 10 },
+  "cosred-pack-ouverture-peau": { bundle2: 550, savings: 10 }
 }
 
 const benefits = [
@@ -181,6 +187,11 @@ export default function ProductPage() {
   const adresseRef = useRef<HTMLInputElement>(null)
   const villeRef = useRef<HTMLInputElement>(null)
 
+  const bundle = bundleOffers[productId] ?? null
+  const orderTotal = bundle
+    ? Math.floor(quantity / 2) * bundle.bundle2 + (quantity % 2) * product.price
+    : product.price * quantity
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [productId])
@@ -197,7 +208,7 @@ export default function ProductPage() {
     setIsLoading(true)
 
     const produitLabel = `${isAr ? arData.name : product.name} — ${selectedSize}`
-    const totalPrice = product.price * quantity
+    const totalPrice = orderTotal
 
     try {
       const res = await fetch('/api/orders', {
@@ -251,10 +262,10 @@ export default function ProductPage() {
 
   const productAR: Record<string, { name: string; tagline: string; description: string; details: string; howToUse: string; ingredients: string; delivery: string }> = {
     "cosred-pack-complet": {
-      name: "باقة مكافحة التساقط الكاملة",
+      name: "باقة مكافحة التساقط الكاملة + سيروم تغذية الشعر هدية",
       tagline: "الروتين الكامل لمكافحة تساقط الشعر",
-      description: "باقة كل في واحد تجمع بين شامبو وزيت وقناع مضاد للتساقط. حل متكامل لتقوية وتغذية وتجديد شعرك منذ أول استخدام.",
-      details: "تحتوي هذه الباقة على: 1 شامبو مضاد للتساقط (200 مل) + 1 زيت مضاد للتساقط (50 مل) + 1 قناع للشعر (200 مل). مصممة بمكونات طبيعية 100٪، يعمل هذا الثلاثي بتناغم لوقف التساقط، تقوية الجذور وإعادة اللمعان والحيوية لشعرك. نتائج واضحة منذ 4 أسابيع من الاستخدام.",
+      description: "باقة كل في واحد تجمع بين شامبو وزيت وقناع مضاد للتساقط، مع سيروم تغذية الشعر هدية. حل متكامل لتقوية وتغذية وتجديد شعرك منذ أول استخدام.",
+      details: "تحتوي هذه الباقة على: 1 شامبو مضاد للتساقط (200 مل) + 1 زيت مضاد للتساقط (50 مل) + 1 قناع للشعر (200 مل) + 1 سيروم تغذية الشعر هدية. مصممة بمكونات طبيعية 100٪، يعمل هذا الثلاثي بتناغم لوقف التساقط، تقوية الجذور وإعادة اللمعان والحيوية لشعرك. نتائج واضحة منذ 4 أسابيع من الاستخدام.",
       howToUse: "1. ضعي الشامبو على الشعر المبلل، دلكي واشطفي. 2. ضعي الزيت على فروة الرأس، دلكي واتركيه 30 دقيقة. 3. ضعي القناع بعد الشامبو، اتركيه 10-15 دقيقة واشطفي. استخدمي 2 إلى 3 مرات في الأسبوع لنتائج أفضل.",
       ingredients: "الشامبو : ماء، كوكو غلوكوسيد، زيت الأرغان، مستخلص إكليل الجبل. الزيت : زيت نواة الأرغان، زيت الخروع، زيت إكليل الجبل. القناع : ماء، زبدة الشيا، زيت الأرغان، كيراتين، بانثينول.",
       delivery: "توصيل مجاني بالمغرب. جميع الطلبات تشحن خلال 1 إلى 2 أيام عمل. الإرجاع مقبول خلال 7 أيام إذا كان المنتج غير مفتوح."
@@ -552,6 +563,36 @@ export default function ProductPage() {
                 </div>
                 <div className="p-6">
                   <form className="space-y-4" onSubmit={handleOrderSubmit}>
+                    {bundle && (
+                      <div className={`rounded-2xl border border-primary/30 bg-primary/5 p-4 ${isAr ? 'text-right' : 'text-left'}`}>
+                        <p className={`text-xs font-bold uppercase tracking-wide text-primary mb-3 ${isAr ? 'font-cairo normal-case tracking-normal' : ''}`}>
+                          {isAr ? "عرض خاص — وفّر أكثر مع وحدتين" : "Offre spéciale — Économisez plus avec 2 unités"}
+                        </p>
+                        <div className="grid grid-cols-2 gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setQuantity(1)}
+                            className={`rounded-xl border-2 px-2 py-3 text-center boty-transition ${quantity === 1 ? 'border-primary' : 'border-border/50 hover:border-primary/40'} ${isAr ? 'font-cairo' : ''}`}
+                            style={quantity === 1 ? { backgroundColor: 'rgba(74,106,52,0.08)' } : undefined}
+                          >
+                            <span className="block text-sm font-semibold text-foreground">{isAr ? "وحدة واحدة" : "1 unité"}</span>
+                            <span className="block text-xl font-black" style={{ color: 'var(--primary)' }}>{product.price} DH</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setQuantity(2)}
+                            className={`rounded-xl border-2 px-2 py-3 text-center boty-transition ${quantity === 2 ? 'border-primary' : 'border-border/50 hover:border-primary/40'} ${isAr ? 'font-cairo' : ''}`}
+                            style={quantity === 2 ? { backgroundColor: 'rgba(74,106,52,0.08)' } : undefined}
+                          >
+                            <span className="block text-sm font-semibold text-foreground">{isAr ? "وحدتان" : "2 unités"}</span>
+                            <span className="block text-xl font-black" style={{ color: 'var(--primary)' }}>{bundle.bundle2} DH</span>
+                            <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold text-primary-foreground" style={{ backgroundColor: 'var(--primary)' }}>
+                              {isAr ? `وفّر ${bundle.savings} درهم` : `Économisez ${bundle.savings} DH`}
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     <div className="relative">
                       <div className={`absolute inset-y-0 ${isAr ? 'right-0 pr-3' : 'left-0 pl-3'} flex items-center pointer-events-none`}>
                         <User className="h-4 w-4 text-muted-foreground" />
@@ -587,7 +628,7 @@ export default function ProductPage() {
                     <div className={`mt-6 pt-6 border-t border-border/50 ${isAr ? 'text-right' : ''}`}>
                       <div className={`flex justify-between items-center mb-6 ${isAr ? 'flex-row-reverse' : ''}`}>
                         <span className="text-foreground font-bold text-lg">{isAr ? "المجموع (الدفع عند الاستلام)" : "Total (Paiement à la livraison)"}</span>
-                        <span className="text-2xl font-black text-primary">{(product.price * quantity).toFixed(2)} {isAr ? 'درهم' : 'DH'}</span>
+                        <span className="text-2xl font-black text-primary">{orderTotal.toFixed(2)} {isAr ? 'درهم' : 'DH'}</span>
                       </div>
                       <button
                         type="submit"

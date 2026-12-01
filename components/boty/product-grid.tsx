@@ -14,19 +14,19 @@ const products = [
   // Packs
   {
     id: "cosred-pack-complet",
-    fr: { name: "Pack Anti-Chute Complet", description: "Shampo + Huile + Masque (3 en 1)", badge: "Promo" },
-    ar: { name: "باقة مكافحة التساقط الكاملة", description: "شامبو + زيت + قناع (3 في 1)", badge: "عرض" },
-    price: 320,
+    fr: { name: "Pack Anti-Chute Complet + Sérum Nutrition Cadeau", description: "Shampo + Huile + Masque + Sérum Nutrition Cheveux (3 en 1)", badge: "Promo" },
+    ar: { name: "باقة مكافحة التساقط الكاملة + سيروم تغذية الشعر هدية", description: "شامبو + زيت + قناع + سيروم تغذية الشعر (3 في 1)", badge: "عرض" },
+    price: 290,
     originalPrice: null,
-    image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/pack%20_13_11zon.webp?updatedAt=1794434288910",
+    image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/Gamme%20capillaire%20COsRED%20Maroc%20au%20naturel.png",
     category: "pack" as Category
   },
   {
     id: "cosred-deodorants-sage-duo",
     fr: { name: "Déodorant Sage Duo", description: "Duo déodorant naturel à la sauge", badge: "Promo" },
     ar: { name: "ثنائي مزيل العرق بالمريمية", description: "ثنائي مزيل عرق طبيعي بالمريمية", badge: "عرض" },
-    price: 200,
-    originalPrice: 260,
+    price: 350,
+    originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorants-sage-duo-1080_8_11zon.webp?updatedAt=1794434291016",
     category: "pack" as Category
   },
@@ -74,7 +74,7 @@ const products = [
     id: "cosred-anti-acne",
     fr: { name: "Soin Anti-Acné", description: "Traitement ciblé et efficace", badge: "Nouveau" },
     ar: { name: "كريم مكافحة حب الشباب", description: "علاج موجه وفعال", badge: "جديد" },
-    price: 200,
+    price: 180,
     originalPrice: 300,
     image: "https://ik.imagekit.io/p8m8ubkzs/new%20cosred/cosred-anti-acne-creme-sage-big-1080_2_11zon.webp",
     category: "soins-peau" as Category
@@ -84,7 +84,7 @@ const products = [
     id: "cosred-deodorant-fruits-rouges",
     fr: { name: "Déodorant Fruits Rouges", description: "Protection fraîcheur 24h", badge: "Nouveau" },
     ar: { name: "مزيل عرق الفواكه الحمراء", description: "حماية انتعاش 24 ساعة", badge: "جديد" },
-    price: 130,
+    price: 180,
     originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorant-fruits-rouges-1080_7_11zon.webp?updatedAt=1794434290398",
     category: "deodorants" as Category
@@ -93,7 +93,7 @@ const products = [
     id: "cosred-deodorant-citron-menthe",
     fr: { name: "Déodorant Citron Menthe", description: "Fraîcheur intense et purifiante", badge: "Nouveau" },
     ar: { name: "مزيل عرق الليمون والنعناع", description: "انتعاش قوي ومنقي", badge: "جديد" },
-    price: 130,
+    price: 180,
     originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorant-citron-menthe-1080_6_11zon.webp?updatedAt=1794434291264",
     category: "deodorants" as Category
