@@ -25,7 +25,7 @@ const products = [
     id: "cosred-deodorants-sage-duo",
     fr: { name: "Déodorant Sage Duo", description: "Duo déodorant naturel à la sauge", badge: "Promo" },
     ar: { name: "ثنائي مزيل العرق بالمريمية", description: "ثنائي مزيل عرق طبيعي بالمريمية", badge: "عرض" },
-    price: 350,
+    price: 180,
     originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorants-sage-duo-1080_8_11zon.webp?updatedAt=1794434291016",
     category: "pack" as Category
@@ -84,7 +84,7 @@ const products = [
     id: "cosred-deodorant-fruits-rouges",
     fr: { name: "Déodorant Fruits Rouges", description: "Protection fraîcheur 24h", badge: "Nouveau" },
     ar: { name: "مزيل عرق الفواكه الحمراء", description: "حماية انتعاش 24 ساعة", badge: "جديد" },
-    price: 180,
+    price: 130,
     originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorant-fruits-rouges-1080_7_11zon.webp?updatedAt=1794434290398",
     category: "deodorants" as Category
@@ -93,7 +93,7 @@ const products = [
     id: "cosred-deodorant-citron-menthe",
     fr: { name: "Déodorant Citron Menthe", description: "Fraîcheur intense et purifiante", badge: "Nouveau" },
     ar: { name: "مزيل عرق الليمون والنعناع", description: "انتعاش قوي ومنقي", badge: "جديد" },
-    price: 180,
+    price: 130,
     originalPrice: null,
     image: "https://ik.imagekit.io/7hhtukh2m/cosred%202/cosred-deodorant-citron-menthe-1080_6_11zon.webp?updatedAt=1794434291264",
     category: "deodorants" as Category
